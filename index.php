@@ -1,6 +1,6 @@
 <?php
 
-// Load application settings
+// Load application configuration
 require_once __DIR__ . '/config.php';
 
 // Load reusable functions
@@ -20,7 +20,7 @@ $workshops = getWorkshops();
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title><?= APP_NAME ?></title>
+    <title><?= htmlspecialchars(APP_NAME) ?></title>
 
     <link
         href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
@@ -32,8 +32,8 @@ $workshops = getWorkshops();
 <main class="container py-4">
 
     <h1 class="h3">
-        <?= APP_NAME ?>
-        (Versi <?= APP_VERSION ?>)
+        <?= htmlspecialchars(APP_NAME) ?>
+        (Versi <?= htmlspecialchars(APP_VERSION) ?>)
     </h1>
 
     <div class="table-responsive">
@@ -78,6 +78,12 @@ $workshops = getWorkshops();
             </tbody>
 
         </table>
+
+        <!-- Display total workshop fees -->
+        <p class="fw-bold mt-3">
+            Jumlah Yuran:
+            <?= formatRinggit(totalFee($workshops)) ?>
+        </p>
 
     </div>
 

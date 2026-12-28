@@ -9,10 +9,14 @@ $pelajar = [
     'aktif' => true
 ];
 
+// Compare values only
 var_dump('5' == 5);
+
 echo "<br>";
 
-var_dump('5' == 5);
+// Compare values and data types
+var_dump('5' === 5);
+
 echo "<br>";
 
 echo "<h1>Keputusan {$pelajar['nama']}</h1>";
@@ -31,7 +35,7 @@ function tambah(int $n, int $bonus = 5): int
 }
 
 // Pass by reference
-function naikkan(int $n, int $bonus = 5): void
+function naikkan(int &$n, int $bonus = 5): void
 {
     $n += $bonus;
 }
